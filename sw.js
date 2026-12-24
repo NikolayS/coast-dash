@@ -1,6 +1,6 @@
-const VERSION="0.42.0";
-const BUILD="assets/index-C5f45fhG.js";
-const FILES=["alpine.webp","bay.webp","harbor.webp","hero.webp","icon-180.png","icon-192.png","icon-512.png","index.html","licenses.txt","manifest.webmanifest","assets/index-C5f45fhG.js","assets/index-ZnNj0Euy.css","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/palm-B0TtlZzr.webp","assets/race-D0eFFYw9.mp3","assets/riviera-Dn5bPnMq.webp","assets/rubik-latin-wght-normal-CnQIisVs.woff2","assets/signals-CTLEld5w.mp3","assets/spruce-DyhBTz37.webp","assets/tarmac-BLjkRduT.webp"];
+const VERSION="0.43.0";
+const BUILD="assets/index-BMY3GyLT.js";
+const FILES=["alpine.webp","bay.webp","harbor.webp","hero.webp","icon-180.png","icon-192.png","icon-512.png","index.html","licenses.txt","manifest.webmanifest","assets/index-BMY3GyLT.js","assets/index-ZnNj0Euy.css","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/palm-B0TtlZzr.webp","assets/race-D0eFFYw9.mp3","assets/riviera-Dn5bPnMq.webp","assets/rubik-latin-wght-normal-CnQIisVs.woff2","assets/signals-CTLEld5w.mp3","assets/spruce-DyhBTz37.webp","assets/tarmac-BLjkRduT.webp"];
 const MUSIC="assets/run-DRhht9lG.mp3";
 // Compiled with a version-specific list of same-origin, public assets.
 const scope = new URL(self.registration.scope)
@@ -13,8 +13,22 @@ self.addEventListener('install', (e) =>
   e.waitUntil(
     (async () => {
       const cache = await caches.open(key)
-      const urls = FILES.map((name) => new Request(absolute(name), { cache: 'reload' }))
-      await cache.addAll(urls)
+      // Only reuse content-addressed Vite assets from our own prior build.
+      // Always fetch the shell and unhashed artwork again.
+      const previous = (await caches.keys()).find((k) => k.startsWith(prefix) && k !== key)
+      const old = previous ? await caches.open(previous) : null
+      const required = []
+      for (const name of [...FILES, MUSIC]) {
+        const saved = old && name.startsWith('assets/') ? await old.match(absolute(name)) : null
+        if (saved) await cache.put(absolute(name), saved)
+        else if (name !== MUSIC)
+          required.push(
+            new Request(absolute(name), {
+              cache: name.startsWith('assets/') ? 'default' : 'reload',
+            }),
+          )
+      }
+      await cache.addAll(required)
       const html = await (await cache.match(absolute('index.html'))).text()
       if (!html.includes(BUILD)) throw Error('Incomplete deployment')
       await self.skipWaiting()
