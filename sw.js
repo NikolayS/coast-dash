@@ -1,6 +1,6 @@
-const VERSION="0.25.0";
-const BUILD="assets/index-Cwsk6xaW.js";
-const FILES=["alpine.webp","bay.webp","harbor.webp","hero.webp","icon-180.png","icon-192.png","icon-512.png","index.html","licenses.txt","manifest.webmanifest","assets/index-Cwsk6xaW.js","assets/index-HE3iYoti.css","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/race-D0eFFYw9.mp3","assets/riviera-Dn5bPnMq.webp","assets/rubik-latin-wght-normal-CnQIisVs.woff2","assets/spruce-DyhBTz37.webp","assets/tarmac-BLjkRduT.webp"];
+const VERSION="0.26.0";
+const BUILD="assets/index-BsAQVhK0.js";
+const FILES=["alpine.webp","bay.webp","harbor.webp","hero.webp","icon-180.png","icon-192.png","icon-512.png","index.html","licenses.txt","manifest.webmanifest","assets/index-BsAQVhK0.js","assets/index-WzVzOBPO.css","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/race-D0eFFYw9.mp3","assets/riviera-Dn5bPnMq.webp","assets/rubik-latin-wght-normal-CnQIisVs.woff2","assets/spruce-DyhBTz37.webp","assets/tarmac-BLjkRduT.webp"];
 const MUSIC="assets/run-DRhht9lG.mp3";
 // Compiled with a version-specific list of same-origin, public assets.
 const scope = new URL(self.registration.scope)
