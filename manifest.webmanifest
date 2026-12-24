@@ -1,0 +1,15 @@
+{
+  "name":"Coast Dash",
+  "short_name":"Coast Dash",
+  "description":"Train on the waterfront, race two rivals and build a collection of running gear.",
+  "lang":"en",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#0c326b",
+  "theme_color":"#0b509f",
+  "icons":[
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}
